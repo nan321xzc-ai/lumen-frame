@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumen Frame · Web Components 示例</title>
+<!-- 按需引入：tokens.css 必须第一个，其余模块可裁减 -->
+<link rel="stylesheet" href="src/tokens.css">
+<link rel="stylesheet" href="src/base.css">
+<link rel="stylesheet" href="src/surfaces.css">
+<link rel="stylesheet" href="src/indicators.css">
+<link rel="stylesheet" href="src/data.css">
+<link rel="stylesheet" href="src/motion.css">
+<script src="src/elements.js" defer></script>
+</head>
+<body>
+<div class="lf-app">
+<div class="lf-wrap">
+
+  <header class="lf-panel lf-frame">
+    <p class="lf-eyebrow">Lumen Frame / 0.5.0 / Web Components</p>
+    <h1 class="lf-title" style="font-size:26px">一行标签，一个数据驱动组件</h1>
+    <p class="lf-hint" style="margin:8px 0 0">自定义元素内部不写死任何色值；换主色、关动效由外部 token 直接穿透 Shadow DOM 生效。</p>
+    <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+      <span class="lf-tag">shadow DOM</span>
+      <span class="lf-tag">attribute driven</span>
+      <span class="lf-tag">token inherited</span>
+      <a class="lf-tag" href="globe.html" style="text-decoration:none">真实球形地球 →</a>
+      <a class="lf-tag" href="cosmos.html" style="text-decoration:none">真实地图全球态势 →</a>
+    </div>
+  </header>
+
+  <section class="lf-panel lf-frame lf-console" aria-label="参数控制台">
+    <span class="lf-label">PRIMARY</span>
+    <div class="lf-swatches">
+      <button class="lf-swatch" style="--swatch:#2af7ff" data-lf-preset="cyan" aria-pressed="true" aria-label="青蓝" title="青蓝"></button>
+      <button class="lf-swatch" style="--swatch:#7dd3fc" data-lf-preset="glacier" aria-pressed="false" aria-label="冰川" title="冰川"></button>
+      <button class="lf-swatch" style="--swatch:#8b7cff" data-lf-preset="violet" aria-pressed="false" aria-label="紫晶" title="紫晶"></button>
+      <button class="lf-swatch" style="--swatch:#f5a524" data-lf-preset="amber" aria-pressed="false" aria-label="琥珀" title="琥珀"></button>
+      <button class="lf-swatch" style="--swatch:#34d8b0" data-lf-preset="jade" aria-pressed="false" aria-label="青玉" title="青玉"></button>
+    </div>
+    <div class="lf-control">
+      <label for="lf-glow">GLOW</label>
+      <input id="lf-glow" type="range" min="0" max="1.5" step="0.05" value="0.75">
+      <output id="lf-out-glow">0.75</output>
+    </div>
+    <div class="lf-control">
+      <span>DENSITY</span>
+      <button class="lf-btn" data-lf-density="0.8" aria-pressed="false">紧凑</button>
+      <button class="lf-btn" data-lf-density="1" aria-pressed="true">标准</button>
+      <button class="lf-btn" data-lf-density="1.25" aria-pressed="false">宽松</button>
+    </div>
+    <button id="lf-motion" class="lf-btn" aria-pressed="true">动效 开</button>
+  </section>
+
+  <main class="lf-grid">
+
+    <section class="lf-panel lf-frame">
+      <div class="lf-panel__head"><h2 class="lf-title">lf-meter</h2><span class="lf-label">01 / ATTRIBUTE</span></div>
+      <div class="lf-panel__body" style="flex-direction:column;align-items:stretch;gap:14px">
+        <lf-meter label="SIGNAL" value="82"></lf-meter>
+        <lf-meter label="FLUX" value="54"></lf-meter>
+        <lf-meter label="LATENCY" value="27"></lf-meter>
+      </div>
+    </section>
+
+    <section class="lf-panel lf-frame">
+      <div class="lf-panel__head"><h2 class="lf-title">lf-hud</h2><span class="lf-label">02 / SVG</span></div>
+      <div class="lf-panel__body" style="gap:18px">
+        <lf-hud value="71"></lf-hud>
+        <lf-kpi label="LOAD" value="71%" delta="+ 6.2"></lf-kpi>
+      </div>
+    </section>
+
+    <section class="lf-panel lf-frame">
+      <div class="lf-panel__head"><h2 class="lf-title">lf-chart</h2><span class="lf-label">03 / SERIES</span></div>
+      <div class="lf-panel__body" style="align-items:stretch">
+        <lf-chart values="34,58,46,78,64,92,70"></lf-chart>
+      </div>
+    </section>
+
+    <section class="lf-panel lf-frame">
+      <div class="lf-panel__head"><h2 class="lf-title">lf-kpi</h2><span class="lf-label">04 / READOUT</span></div>
+      <div class="lf-panel__body" style="justify-content:space-around">
+        <lf-kpi label="THROUGHPUT" value="2,048" delta="+ 12.4%"></lf-kpi>
+        <lf-kpi label="LATENCY" value="18ms" delta="- 3.1ms"></lf-kpi>
+      </div>
+    </section>
+
+    <section class="lf-panel lf-frame">
+      <div class="lf-panel__head"><h2 class="lf-title">lf-status</h2><span class="lf-label">05 / STATE</span></div>
+      <div class="lf-panel__body" style="gap:12px">
+        <lf-status state="pulse" label="ONLINE"></lf-status>
+        <lf-status state="ok" label="NOMINAL"></lf-status>
+        <lf-status state="alert" label="ALERT"></lf-status>
+      </div>
+    </section>
+
+    <section class="lf-panel lf-frame">
+      <div class="lf-panel__head"><h2 class="lf-title">lf-crystal</h2><span class="lf-label">06 / MARK</span></div>
+      <div class="lf-panel__body" style="gap:20px">
+        <lf-crystal></lf-crystal>
+        <lf-crystal></lf-crystal>
+        <lf-crystal></lf-crystal>
+      </div>
+    </section>
+
+    <section class="lf-panel lf-frame" style="grid-column:1/-1">
+      <div class="lf-panel__head"><h2 class="lf-title">用法</h2><span class="lf-label">NO BUILD STEP</span></div>
+      <div class="lf-panel__body" style="justify-content:flex-start;align-items:stretch">
+        <pre style="margin:0;color:var(--lf-text-muted);font:400 12px/1.8 var(--lf-mono);white-space:pre-wrap">&lt;link rel="stylesheet" href="src/tokens.css"&gt;
+&lt;script src="src/elements.js" defer&gt;&lt;/script&gt;
+
+&lt;lf-meter label="SIGNAL" value="82"&gt;&lt;/lf-meter&gt;
+&lt;lf-hud value="71"&gt;&lt;/lf-hud&gt;
+&lt;lf-chart values="34,58,46,78"&gt;&lt;/lf-chart&gt;
+&lt;lf-kpi label="THROUGHPUT" value="2,048" delta="+12.4%"&gt;&lt;/lf-kpi&gt;
+&lt;lf-status state="alert" label="ALERT"&gt;&lt;/lf-status&gt;
+&lt;lf-crystal&gt;&lt;/lf-crystal&gt;</pre>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="lf-panel lf-frame" style="margin-top:var(--lf-space-lg)">
+    <div class="lf-panel__head">
+      <span class="lf-label">LIVE TOKENS</span>
+      <span class="lf-label">python scripts/check_visual_system.py --strict</span>
+    </div>
+    <div class="lf-panel__body" style="justify-content:flex-start;gap:24px;padding-top:12px">
+      <span class="lf-label">--lf-primary <span id="lf-out-primary">#2af7ff</span></span>
+      <span class="lf-label">--lf-density <span id="lf-out-density">1.00</span></span>
+      <span class="lf-label">--lf-motion <span id="lf-out-motion">on</span></span>
+      <span class="lf-hint">Shadow DOM 内全部颜色来自继承的 token。</span>
+    </div>
+  </footer>
+
+</div>
+</div>
+<script src="src/aurora.js"></script>
+</body>
+</html>

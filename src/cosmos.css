@@ -1,0 +1,112 @@
+/* SPDX-License-Identifier: MIT */
+/* Lumen Frame / optional module: full-screen compliant real-map stage.
+   Requires tokens.css + the five component modules. Adds layout only.
+   Every color still comes from a token; no palette literals here.
+   The base map is rendered by the official SDK in #lf-geo-map; the Canvas
+   layer draws non-geographic decoration only. */
+
+.lf-cosmos-page {
+  background: radial-gradient(ellipse 72% 62% at 50% 48%, var(--lf-cosmos-mid), var(--lf-bg) 78%);
+  overflow: hidden;
+}
+.lf-cosmos-page.lf-app { padding: 0; }
+.lf-cosmos-page::before, .lf-cosmos-page::after { display: none; }
+
+/* Fixed height is mandatory for the official map SDK. */
+#lf-geo-map {
+  position: fixed; inset: 0;
+  width: 100%; height: 100vh;
+  z-index: 0;
+  filter: brightness(0.64) saturate(0.72) contrast(1.24);
+}
+
+.lf-geo-tint {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg,
+    rgba(3, 12, 24, 0.80) 0%,
+    rgba(3, 12, 24, 0.13) 26%,
+    rgba(3, 12, 24, 0.21) 70%,
+    rgba(3, 12, 24, 0.88) 100%);
+}
+.lf-geo-chroma {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background: var(--lf-primary);
+  mix-blend-mode: color;
+  opacity: 0.16;
+}
+
+#lf-cosmos {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  display: block; z-index: 2; pointer-events: none;
+}
+
+.lf-cosmos-vignette {
+  position: fixed; inset: 0; z-index: 3; pointer-events: none;
+  background:
+    radial-gradient(ellipse 74% 64% at 50% 48%, transparent 44%, var(--lf-bg) 100%),
+    linear-gradient(180deg, var(--lf-cosmos-deep), transparent 20%, transparent 78%, var(--lf-cosmos-deep));
+}
+
+.lf-geo-status {
+  position: fixed; left: 50%; top: 148px; transform: translateX(-50%);
+  z-index: 6; max-width: 880px; width: min(880px, 88vw);
+  margin: 0; padding: 10px 18px;
+  border: 1px solid rgba(var(--lf-primary-rgb), 0.38);
+  background: rgba(3, 12, 24, 0.95);
+  color: var(--lf-text); text-align: center;
+  line-height: 1.65; font-size: var(--lf-fs-label);
+  box-shadow: 0 0 34px rgba(var(--lf-primary-rgb), 0.10);
+}
+.lf-geo-status[hidden] { display: none; }
+.lf-geo-degraded #lf-geo-map { opacity: 0.22; }
+
+.lf-cosmos-ui { position: relative; z-index: 5; }
+.lf-cosmos-ui .lf-panel, .lf-cosmos-ui .lf-btn, .lf-cosmos-ui .lf-swatch,
+.lf-cosmos-ui .lf-control, .lf-cosmos-ui a { pointer-events: auto; }
+
+.lf-cosmos-head { text-align: center; padding-top: clamp(10px, 2.2vh, 24px); }
+.lf-cosmos-head .lf-eyebrow { letter-spacing: 0.16em; }
+.lf-cosmos-title {
+  margin: 0; font-size: clamp(28px, 3.8vw, 52px);
+  letter-spacing: 0.14em; font-weight: 500; line-height: 1.12;
+  text-shadow: 0 0 calc(42px * var(--lf-glow)) rgba(var(--lf-primary-rgb), 0.48);
+}
+.lf-cosmos-sub { margin-top: 6px; letter-spacing: 0.12em; }
+
+.lf-cosmos-stage {
+  flex: 1; display: grid; align-items: center;
+  grid-template-columns: minmax(0, 264px) 1fr minmax(0, 264px);
+  gap: var(--lf-space-lg); padding: calc(var(--lf-space) * 0.4) 0;
+}
+.lf-cosmos-col { display: flex; flex-direction: column; gap: var(--lf-space); }
+.lf-cosmos-col .lf-panel { padding: calc(var(--lf-space) * 0.86); min-height: 0; }
+.lf-cosmos-col .lf-panel__body { padding-top: 12px; }
+.lf-cosmos-col .lf-hint { line-height: 1.5; }
+
+.lf-cosmos-bar {
+  display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: var(--lf-space); align-items: stretch;
+  padding-bottom: clamp(10px, 1.6vh, 20px);
+}
+.lf-cosmos-bar .lf-panel { padding: calc(var(--lf-space) * 0.62) var(--lf-space); }
+.lf-cosmos-bar .lf-panel:not(.lf-console) { display: flex; flex-direction: column; justify-content: center; }
+
+.lf-cosmos-metrics { display: flex; flex-wrap: wrap; justify-content: space-around; gap: var(--lf-space); padding-top: 6px; }
+.lf-cosmos-metrics .lf-kpi { align-items: center; }
+
+.lf-cosmos-note {
+  margin: 0 auto calc(var(--lf-space) * 0.55);
+  max-width: 980px; text-align: center; line-height: 1.6;
+  letter-spacing: 0.03em; font-size: var(--lf-fs-label);
+  background: rgba(3, 12, 24, 0.62); padding: 8px 14px;
+}
+.lf-cosmos-note a { color: var(--lf-primary); text-decoration: none; }
+
+@media (max-width: 900px) {
+  .lf-cosmos-bar { grid-template-columns: 1fr; }
+  .lf-cosmos-stage { grid-template-columns: 1fr; align-items: end; }
+  .lf-cosmos-stage > .lf-cosmos-col:last-child { display: none; }
+  .lf-cosmos-col { flex-direction: row; flex-wrap: wrap; }
+  .lf-cosmos-col .lf-panel { flex: 1 1 160px; }
+  .lf-cosmos-title { font-size: clamp(26px, 7vw, 40px); }
+}

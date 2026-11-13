@@ -1,0 +1,58 @@
+/* SPDX-License-Identifier: MIT */
+/* Lumen Frame - design tokens. This is the single source of truth.
+   Runtime code may override the four "runtime" variables only. */
+
+:root {
+  /* ---- surfaces ---- */
+  --lf-bg: #050b14;
+  --lf-bg-raised: #081422;
+  --lf-cosmos-deep: rgba(3, 12, 24, 0.98);
+  --lf-cosmos-mid: rgba(10, 34, 56, 0.94);
+  --lf-cosmos-veil: rgba(3, 12, 24, 0.68);
+  --lf-surface: rgba(12, 28, 46, 0.72);
+  --lf-surface-solid: #0c1c2e;
+  --lf-border: rgba(90, 170, 210, 0.22);
+  --lf-border-strong: rgba(90, 190, 230, 0.45);
+
+  /* ---- text ---- */
+  --lf-text: #e8f6ff;
+  --lf-text-muted: #8fb2c9;
+  --lf-text-faint: #5b7e94;
+
+  /* ---- semantic primary (RUNTIME: keep --lf-primary-rgb in sync) ---- */
+  --lf-primary: #2af7ff;
+  --lf-primary-rgb: 42, 247, 255;
+  --lf-primary-soft: rgba(var(--lf-primary-rgb), 0.16);
+  --lf-primary-faint: rgba(var(--lf-primary-rgb), 0.07);
+  --lf-accent-amber: #f5a524;
+  --lf-accent-violet: #8b7cff;
+  --lf-accent-teal: #34d8b0;
+  --lf-danger: #ff5c6c;
+  --lf-success: #34d8b0;
+
+  /* ---- glow (RUNTIME: 0 .. 1.5) ---- */
+  --lf-glow: 0.75;
+
+  /* ---- geometry (RUNTIME: 0.8 | 1 | 1.25) ---- */
+  --lf-density: 1;
+  --lf-radius: 4px;
+  --lf-radius-lg: 10px;
+  --lf-corner-size: 15px;
+  --lf-corner-weight: 1.5px;
+  --lf-space: calc(16px * var(--lf-density));
+  --lf-space-lg: calc(24px * var(--lf-density));
+
+  /* ---- typography ---- */
+  --lf-font: "Inter", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --lf-mono: "SFMono-Regular", "JetBrains Mono", Consolas, monospace;
+  --lf-fs-body: 13px;
+  --lf-fs-label: 11px;
+  --lf-fs-title: 15px;
+  --lf-fs-metric: 28px;
+
+  /* ---- motion ---- */
+  --lf-dur-fast: 160ms;
+  --lf-dur: 320ms;
+  --lf-dur-slow: 1.8s;
+  --lf-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}

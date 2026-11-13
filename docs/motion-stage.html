@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumen Frame / motion stage</title>
+<!-- 单组件动效舞台：由 scripts/make_preview.py 注入 window.LF_STAGE 后逐帧截图 -->
+<link rel="stylesheet" href="../src/tokens.css">
+<link rel="stylesheet" href="../src/base.css">
+<link rel="stylesheet" href="../src/surfaces.css">
+<link rel="stylesheet" href="../src/indicators.css">
+<link rel="stylesheet" href="../src/data.css">
+<link rel="stylesheet" href="../src/motion.css">
+<style>
+  body { overflow: hidden; }
+  .lf-app { min-height: 100vh; padding: 0; display: flex; align-items: center; justify-content: center; }
+  .lf-wrap { max-width: none; width: 100%; padding: 14px 20px; }
+  #stage { min-height: 272px; }
+  #stage .lf-panel__body { min-height: 180px; }
+</style>
+</head>
+<body>
+<div class="lf-app"><div class="lf-wrap">
+  <div id="stage" class="lf-panel lf-frame">
+    <div class="lf-panel__head">
+      <h2 id="stage-title" class="lf-title"></h2>
+      <span id="stage-index" class="lf-label"></span>
+    </div>
+    <div id="stage-body" class="lf-panel__body"></div>
+  </div>
+</div></div>
+<script>
+(function () {
+  "use strict";
+  var cfg = window.LF_STAGE || (function () {
+    var q = new URLSearchParams(location.search);
+    return { c: q.get("c") || "scan", phase: Number(q.get("phase") || 0) };
+  })();
+  var t = Number(cfg.phase) || 0;
+  var angle = t / 1.8 * Math.PI * 2;
+
+  function wave(i) {
+    return 24 + 68 * (0.5 + 0.5 * Math.sin(angle + i * 0.85));
+  }
+  function pct(v) { return Math.max(0, Math.min(100, v)).toFixed(1) + "%"; }
+
+  var META = {
+    scan: ["扫描线", "01 / SCAN"],
+    sweep: ["点阵蜂窝扫光", "02 / SWEEP"],
+    hud: ["HUD 环形仪表", "03 / HUD"],
+    pulse: ["状态脉冲", "04 / PULSE"],
+    meter: ["数据条", "05 / METER"],
+    chart: ["渐变图表", "06 / CHART"]
+  };
+  var meta = META[cfg.c] || META.scan;
+  document.getElementById("stage-title").textContent = meta[0];
+  document.getElementById("stage-index").textContent = meta[1];
+
+  var body = document.getElementById("stage-body");
+  var html = "";
+
+  if (cfg.c === "scan") {
+    body.style.flexDirection = "column";
+    body.style.alignItems = "stretch";
+    body.style.gap = "26px";
+    html = '<span class="lf-label">SWEEP A</span><div class="lf-scan"></div>' +
+           '<span class="lf-label">SWEEP B</span><div class="lf-scan"></div>' +
+           '<span class="lf-label">SWEEP C</span><div class="lf-scan"></div>';
+  } else if (cfg.c === "sweep") {
+    body.style.alignItems = "stretch";
+    html = '<div class="lf-dotgrid" style="height:150px"></div>';
+  } else if (cfg.c === "hud") {
+    var v = Math.round(50 + 32 * Math.sin(angle));
+    var offset = (289 * (1 - v / 100)).toFixed(2);
+    html = '<svg class="lf-hud" viewBox="0 0 120 120" role="img" aria-label="HUD 读数 ' + v + '">' +
+      '<circle class="lf-hud__ticks" cx="60" cy="60" r="55" fill="none" stroke-width="2" stroke-dasharray="1 8"></circle>' +
+      '<circle class="lf-hud__track" cx="60" cy="60" r="46"></circle>' +
+      '<circle class="lf-hud__value" cx="60" cy="60" r="46" style="stroke-dashoffset:' + offset + '"></circle>' +
+      '<text x="60" y="66" text-anchor="middle" style="fill:var(--lf-text);font:500 20px var(--lf-mono)">' + v + '</text></svg>' +
+      '<div class="lf-kpi"><span class="lf-label">LOAD</span><span class="lf-kpi__value">' + v + '%</span>' +
+      '<span class="lf-kpi__delta">+ ' + (v / 10).toFixed(1) + '</span></div>';
+  } else if (cfg.c === "pulse") {
+    var durations = ["1.4s", "1.8s", "2.2s"];
+    var labels = ["ONLINE", "NOMINAL", "SYNC"];
+    for (var i = 0; i < 3; i++) {
+      html += '<span class="lf-tag"><span class="lf-dot lf-dot--pulse" style="animation-duration:' +
+        durations[i] + '"></span>' + labels[i] + '</span>';
+    }
+  } else if (cfg.c === "meter") {
+    body.style.flexDirection = "column";
+    body.style.alignItems = "stretch";
+    body.style.gap = "22px";
+    var names = ["SIGNAL", "FLUX", "LATENCY"];
+    for (var j = 0; j < 3; j++) {
+      html += '<div><span class="lf-label">' + names[j] + ' · ' + Math.round(wave(j)) +
+        '</span><div class="lf-meter" style="margin-top:6px"><div class="lf-meter__fill" style="width:' +
+        pct(wave(j)) + '"></div></div></div>';
+    }
+  } else if (cfg.c === "chart") {
+    body.style.alignItems = "stretch";
+    html = '<div class="lf-chart" style="height:150px">';
+    for (var k = 0; k < 7; k++) {
+      html += '<div class="lf-chart__bar" style="height:' + pct(wave(k)) + '"></div>';
+    }
+    html += "</div>";
+  }
+  body.innerHTML = html;
+})();
+</script>
+</body>
+</html>

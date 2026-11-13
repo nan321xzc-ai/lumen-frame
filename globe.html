@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumen Frame · 真实球形地球</title>
+<!--
+  Lumen Frame / real globe stage (optional module).
+  Textures and baked geometry: vendor/three-scope-map/ — see its README.md for
+  the full attribution and license boundary. Renderer is our own implementation.
+  The outline cache is decorative continuous linework, not an administrative
+  boundary assertion. Real boundaries come only from the official Tencent
+  base map in docs/map-compliant.html / cosmos.html.
+-->
+<link rel="stylesheet" href="src/tokens.css">
+<link rel="stylesheet" href="src/base.css">
+<link rel="stylesheet" href="src/surfaces.css">
+<link rel="stylesheet" href="src/indicators.css">
+<link rel="stylesheet" href="src/data.css">
+<link rel="stylesheet" href="src/motion.css">
+<link rel="stylesheet" href="src/globe/globe.css">
+</head>
+<body class="lf-app lf-globe-page">
+
+<canvas id="lf-globe" aria-label="可拖拽旋转的真实球形地球"></canvas>
+<div class="lf-globe-vignette" aria-hidden="true"></div>
+<p id="lf-globe-status" class="lf-globe-status" role="status" hidden></p>
+
+<div class="lf-globe-ui">
+
+  <header class="lf-globe-head">
+    <p class="lf-eyebrow">LUMEN FRAME // REAL GLOBE STAGE // 0.5.0</p>
+    <h1 class="lf-globe-title">全球数字孪生</h1>
+    <p class="lf-globe-sub">REAL SATELLITE TEXTURES · 291,142 OUTLINE VERTICES · 3072×1536 HOLOGRAM ATLAS</p>
+  </header>
+
+  <div class="lf-globe-stage">
+
+    <aside class="lf-globe-col lf-globe-col--left">
+      <section class="lf-panel lf-frame">
+        <div class="lf-panel__head"><h2 class="lf-title">真实地球资产</h2><span class="lf-label">01 / SOURCE</span></div>
+        <div class="lf-panel__body">
+          <div class="lf-globe-kv"><span>白天卫星影像</span><strong>earth_atmos_2048</strong></div>
+          <div class="lf-globe-kv"><span>法线 / 高光</span><strong>normal / specular</strong></div>
+          <div class="lf-globe-kv"><span>夜间灯光</span><strong>earth_lights_2048</strong></div>
+          <div class="lf-globe-kv"><span>纹理授权</span><strong>MIT · three.js r176</strong></div>
+          <p class="lf-globe-note">四张核心贴图与上游逐字节一致，sha256、字节数与 git blob sha1 记录于 <code>vendor/three-scope-map/licenses/asset-sources.json</code>。</p>
+        </div>
+      </section>
+
+      <section class="lf-panel lf-frame">
+        <div class="lf-panel__head"><h2 class="lf-title">几何预烘焙</h2><span class="lf-label">02 / BAKE</span></div>
+        <div class="lf-panel__body">
+          <div class="lf-globe-kv"><span>球面轮廓顶点</span><strong>291,142</strong></div>
+          <div class="lf-globe-kv"><span>球面半径</span><strong>2.012</strong></div>
+          <div class="lf-globe-kv"><span>全息图集</span><strong>3072 × 1536 RGBA</strong></div>
+          <div class="lf-globe-kv"><span>投影</span><strong>φ=(90−lat)·π/180</strong></div>
+          <p class="lf-globe-note">构建期把经纬度烘焙为 Float32 小端 + gzip；本库用 <code>scripts/build_geo_cache.py --check</code> 锁定源哈希、解压哈希与 gzip 哈希，一改判 stale。</p>
+        </div>
+      </section>
+    </aside>
+
+    <div class="lf-globe-center">拖拽旋转 · 滚轮缩放 · 主色实时联动</div>
+
+    <aside class="lf-globe-col lf-globe-col--right">
+      <section class="lf-panel lf-frame">
+        <div class="lf-panel__head"><h2 class="lf-title">链路网络</h2><span class="lf-label">03 / LINKS</span></div>
+        <div class="lf-panel__body">
+          <div class="lf-globe-kv"><span>真实经纬度节点</span><strong>12</strong></div>
+          <div class="lf-globe-kv"><span>球面大圆航线</span><strong>16</strong></div>
+          <div class="lf-globe-kv"><span>插值</span><strong>slerp + 抬升</strong></div>
+          <span class="lf-hint">节点为示意数据，不用于定位或行政归属认定</span>
+        </div>
+      </section>
+
+      <section class="lf-panel lf-frame">
+        <div class="lf-panel__head"><h2 class="lf-title">实时信号</h2><span class="lf-label">04 / SIGNAL</span></div>
+        <div class="lf-panel__body">
+          <div><span class="lf-label">渲染帧 · 98.4%</span><div class="lf-meter" style="margin-top:6px"><div class="lf-meter__fill" style="width:98%"></div></div></div>
+          <div><span class="lf-label">链路延迟 · 42ms</span><div class="lf-meter" style="margin-top:6px"><div class="lf-meter__fill" style="width:76%"></div></div></div>
+          <div><span class="lf-label">纹理装载 · 100%</span><div class="lf-meter" style="margin-top:6px"><div class="lf-meter__fill" style="width:100%"></div></div></div>
+        </div>
+      </section>
+
+      <section class="lf-panel lf-frame">
+        <div class="lf-panel__head"><h2 class="lf-title">合规边界</h2><span class="lf-label">05 / NOTICE</span></div>
+        <div class="lf-panel__body">
+          <p class="lf-globe-note">球面轮廓为上游离线几何缓存的连续线条，仅作视觉装饰，不构成任何边界或行政归属认定。本页不提供国界、行政区、地名的标注与查询，也不提供定位与路径能力；涉及行政边界一律以下钻的腾讯地图 GL JS 官方底图为准。</p>
+          <a class="lf-tag" href="docs/map-compliant.html" style="text-decoration:none">合规模板 →</a>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <footer class="lf-globe-bar">
+    <section class="lf-panel lf-frame lf-console" aria-label="参数控制台">
+      <span class="lf-label">PRIMARY</span>
+      <div class="lf-swatches">
+        <button class="lf-swatch" style="--swatch:#2af7ff" data-lf-preset="cyan" aria-pressed="true" aria-label="青蓝" title="青蓝"></button>
+        <button class="lf-swatch" style="--swatch:#7dd3fc" data-lf-preset="glacier" aria-pressed="false" aria-label="冰川" title="冰川"></button>
+        <button class="lf-swatch" style="--swatch:#8b7cff" data-lf-preset="violet" aria-pressed="false" aria-label="紫晶" title="紫晶"></button>
+        <button class="lf-swatch" style="--swatch:#f5a524" data-lf-preset="amber" aria-pressed="false" aria-label="琥珀" title="琥珀"></button>
+        <button class="lf-swatch" style="--swatch:#34d8b0" data-lf-preset="jade" aria-pressed="false" aria-label="青玉" title="青玉"></button>
+      </div>
+      <div class="lf-control">
+        <label for="lf-glow">GLOW</label>
+        <input id="lf-glow" type="range" min="0" max="1.5" step="0.05" value="0.75">
+        <output id="lf-out-glow">0.75</output>
+      </div>
+      <div class="lf-control">
+        <span>DENSITY</span>
+        <button class="lf-btn" data-lf-density="0.8" aria-pressed="false">紧凑</button>
+        <button class="lf-btn" data-lf-density="1" aria-pressed="true">标准</button>
+        <button class="lf-btn" data-lf-density="1.25" aria-pressed="false">宽松</button>
+      </div>
+      <button id="lf-motion" class="lf-btn" aria-pressed="true">动效 开</button>
+    </section>
+
+    <div class="lf-panel lf-frame lf-globe-tokens">
+      <span>LIVE TOKENS</span>
+      <span>primary <b id="lf-tok-primary">#2af7ff</b></span>
+      <span>glow <b id="lf-tok-glow">0.75</b> · density <b id="lf-tok-density">1.00</b></span>
+      <a class="lf-globe-drill" href="cosmos.html">下钻 · 腾讯地图官方底图 →</a>
+    </div>
+  </footer>
+
+</div>
+
+<script src="vendor/three/three-0.176.0/three.global.js"></script>
+<script src="src/globe/geo-cache.js"></script>
+<script src="src/globe/texture-cache.js"></script>
+<script src="src/globe/globe.js"></script>
+<script src="src/aurora.js"></script>
+<script>
+/* Keep the LIVE TOKENS readout in sync with the shared runtime tokens. */
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  function sync() {
+    var cs = getComputedStyle(root);
+    var fields = {
+      "lf-tok-primary": (cs.getPropertyValue("--lf-primary") || "").trim(),
+      "lf-tok-glow": (cs.getPropertyValue("--lf-glow") || "").trim(),
+      "lf-tok-density": (cs.getPropertyValue("--lf-density") || "").trim()
+    };
+    Object.keys(fields).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el && fields[id]) { el.textContent = fields[id]; }
+    });
+  }
+  new MutationObserver(sync).observe(root, { attributes: true,
+    attributeFilter: ["style", "class"] });
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", sync);
+  } else { sync(); }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+/* SPDX-License-Identifier: MIT */
+/* Lumen Frame / module: base. Requires tokens.css.
+   Reset, page backdrop and typography. No palette literals. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--lf-bg);
+  color: var(--lf-text);
+  font-family: var(--lf-font);
+  font-size: var(--lf-fs-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.lf-app { position: relative; min-height: 100vh; padding: calc(var(--lf-space) * 2) clamp(16px, 4vw, 56px) 64px; overflow: hidden; }
+.lf-app::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(var(--lf-primary-rgb), 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--lf-primary-rgb), 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 72% at 50% 0%, #000 18%, transparent 100%);
+  mask-image: radial-gradient(ellipse 90% 72% at 50% 0%, #000 18%, transparent 100%);
+}
+.lf-app::after {
+  content: ""; position: absolute; top: -300px; left: 50%; transform: translateX(-50%);
+  width: 920px; height: 580px; pointer-events: none; opacity: var(--lf-glow);
+  background: radial-gradient(ellipse at center, rgba(var(--lf-primary-rgb), 0.13), transparent 66%);
+}
+.lf-wrap { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; }
+
+.lf-eyebrow { font: 500 var(--lf-fs-label) / 1.4 var(--lf-mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--lf-primary); margin: 0 0 8px; }
+.lf-label { font: 400 var(--lf-fs-label) / 1.4 var(--lf-mono); letter-spacing: 0.06em; color: var(--lf-text-muted); }
+.lf-title { font-size: var(--lf-fs-title); font-weight: 500; margin: 0; letter-spacing: 0.01em; }
+.lf-hint { color: var(--lf-text-faint); font-size: 12px; }

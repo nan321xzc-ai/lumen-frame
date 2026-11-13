@@ -1,0 +1,41 @@
+/* SPDX-License-Identifier: MIT */
+/* Lumen Frame / module: surfaces. Requires tokens.css.
+   Panels, corner frames, gallery grid and parameter console. */
+
+.lf-panel {
+  position: relative;
+  background: var(--lf-surface);
+  border: 1px solid var(--lf-border);
+  border-radius: var(--lf-radius-lg);
+  padding: var(--lf-space-lg);
+  backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 0 calc(24px * var(--lf-glow)) rgba(var(--lf-primary-rgb), 0.07);
+}
+.lf-frame {
+  background-image:
+    linear-gradient(var(--lf-primary), var(--lf-primary)), linear-gradient(var(--lf-primary), var(--lf-primary)),
+    linear-gradient(var(--lf-primary), var(--lf-primary)), linear-gradient(var(--lf-primary), var(--lf-primary)),
+    linear-gradient(var(--lf-primary), var(--lf-primary)), linear-gradient(var(--lf-primary), var(--lf-primary)),
+    linear-gradient(var(--lf-primary), var(--lf-primary)), linear-gradient(var(--lf-primary), var(--lf-primary));
+  background-repeat: no-repeat;
+  background-size:
+    var(--lf-corner-size) var(--lf-corner-weight), var(--lf-corner-weight) var(--lf-corner-size),
+    var(--lf-corner-size) var(--lf-corner-weight), var(--lf-corner-weight) var(--lf-corner-size),
+    var(--lf-corner-size) var(--lf-corner-weight), var(--lf-corner-weight) var(--lf-corner-size),
+    var(--lf-corner-size) var(--lf-corner-weight), var(--lf-corner-weight) var(--lf-corner-size);
+  background-position: left top, left top, right top, right top, left bottom, left bottom, right bottom, right bottom;
+}
+.lf-panel__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.lf-panel__body { flex: 1; display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap; padding-top: 16px; }
+
+.lf-console { display: flex; flex-wrap: wrap; align-items: center; gap: var(--lf-space); margin-top: var(--lf-space); }
+.lf-swatches { display: flex; gap: 9px; }
+.lf-swatch { width: 26px; height: 26px; padding: 0; border-radius: 50%; border: 2px solid transparent; cursor: pointer; background: var(--swatch); }
+.lf-swatch[aria-pressed="true"] { border-color: var(--lf-text); box-shadow: 0 0 calc(12px * var(--lf-glow)) var(--swatch); }
+.lf-swatch:focus-visible, .lf-btn:focus-visible { outline: 2px solid var(--lf-primary); outline-offset: 2px; }
+.lf-control { display: flex; align-items: center; gap: 10px; font: 400 var(--lf-fs-label) / 1.4 var(--lf-mono); color: var(--lf-text-muted); }
+.lf-control input[type="range"] { width: 108px; accent-color: var(--lf-primary); }
+.lf-control output { color: var(--lf-primary); min-width: 30px; }
+
+.lf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(272px, 1fr)); gap: var(--lf-space); margin-top: var(--lf-space-lg); }
+.lf-grid > .lf-panel { min-height: 196px; display: flex; flex-direction: column; }

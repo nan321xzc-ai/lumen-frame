@@ -1,0 +1,15 @@
+# Vendored asset hashes in asset-manifest.json are byte-exact.
+# CRLF checkout normalization would break build_geo_cache.py --check,
+# so keep every text file LF in the repo and on every platform.
+* text=auto eol=lf
+
+# Binary payloads must never be normalized.
+*.png binary
+*.gif binary
+*.jpg binary
+*.jpeg binary
+*.gz binary
+*.zip binary
+*.ico binary
+*.woff binary
+*.woff2 binary

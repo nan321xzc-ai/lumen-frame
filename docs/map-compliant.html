@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumen Frame · 合规地图模板（腾讯地图 GL JS 默认代理模式）</title>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; background: #050b14; }
+  #map { width: 100%; height: 100vh; }
+</style>
+<!--
+  默认场景：WorkBuddy 本地代理模式。
+  1. _TMapSecurityConfig 必须在 SDK <script> 之前设置。
+  2. SDK URL 不带 key 参数，也不得内嵌任何有效 key。
+  3. __WB_HTTP_PORT__ / __WB_TMAP_SECRET__ 是运行时占位符，请原样保留，
+     由 WorkBuddy 运行时替换，不要写成具体值。
+  4. 坐标系 GCJ-02；容器必须有固定高度；不要传入自定义地图样式 ID。
+  5. 脱离 WorkBuddy 运行时自行部署时，属于「非默认场景」：请到腾讯位置服务
+     开放平台自行申请 key，并把 SDK URL 的 key 换成明确的占位符后再接入，
+     前端明文 key 需配置 Referer 白名单，商业用途应由后端代理鉴权。
+-->
+<script type="text/javascript">
+    window._TMapSecurityConfig = {
+        serviceHost: 'http://127.0.0.1:__WB_HTTP_PORT__/_TMapService/_wbt/__WB_TMAP_SECRET__',
+    };
+</script>
+<script src="https://map.qq.com/api/gljs?v=1.exp"></script>
+</head>
+<body>
+<div id="map" role="img" aria-label="腾讯地图"></div>
+<script>
+    // 代理模式已在 SDK 加载前配置，切勿重复调用 SDK 的全局配置接口，
+    // 两者同时使用会导致地图空白。
+    const map = new TMap.Map('map', {
+        zoom: 12,
+        center: new TMap.LatLng(39.984104, 116.307503),
+    });
+</script>
+</body>
+</html>

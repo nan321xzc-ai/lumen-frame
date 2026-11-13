@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use Lumen Frame, please cite it as below."
+type: software
+title: "Lumen Frame"
+version: 0.5.0
+date-released: 2026-11-13
+license: MIT
+abstract: "Parameterized, machine-verifiable sci-fi UI component system with zero runtime dependencies."
+authors:
+  - name: "Dali"
+keywords:
+  - design-tokens
+  - data-visualization
+  - hud
+  - css
+  - web-components

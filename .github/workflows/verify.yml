@@ -1,0 +1,42 @@
+# Lumen Frame release gates.
+# Pixel regression (check_pixels.py) is intentionally NOT run here: its PNG
+# baseline is bound to one machine's Chrome/font stack. Run that gate locally
+# with `python scripts/check_pixels.py --strict` after reviewing a diff.
+name: verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Static contract + release compliance
+        run: python scripts/check_visual_system.py --strict
+
+      - name: Baked asset hash lock
+        run: python scripts/build_geo_cache.py --check
+
+      - name: Live runtime motion probe
+        run: python scripts/check_live_motion.py
+
+      - name: Browser smoke (computed styles / Shadow DOM)
+        run: python scripts/browser_smoke.py
+
+      - name: React SSR assertions
+        working-directory: react
+        run: |
+          npm install --no-audit --no-fund
+          npm test

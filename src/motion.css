@@ -1,0 +1,74 @@
+/* SPDX-License-Identifier: MIT */
+/* Lumen Frame / module: motion. Requires tokens.css.
+   Hard off-switch for every looping animation, plus OS-level preference. */
+
+.lf-motion-off *, .lf-motion-off *::before, .lf-motion-off *::after { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+
+/* ---- live showcase motion ----------------------------------------------
+   These are REAL runtime animations, not preview-only phases. They are pure
+   CSS so check_pixels.py can freeze every frame at a reproducible phase, and
+   they are scoped to .lf-grid so docs/motion-stage.html stays deterministic
+   for its own frame-by-frame renders. Everything above still silences them. */
+
+/* 01 / corner frames: staggered glow breath */
+.lf-grid > .lf-panel { animation: lf-live-frame 5.2s ease-in-out infinite; }
+.lf-grid > .lf-panel:nth-child(3n+2) { animation-delay: -1.7s; }
+.lf-grid > .lf-panel:nth-child(3n+3) { animation-delay: -3.4s; }
+@keyframes lf-live-frame {
+  0%, 100% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 0 calc(24px * var(--lf-glow)) rgba(var(--lf-primary-rgb), 0.07); }
+  50%      { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 0 calc(38px * var(--lf-glow)) rgba(var(--lf-primary-rgb), 0.22); }
+}
+
+/* 03 / dotgrid sweep already loops; tighten the HUD tick rotation */
+.lf-grid .lf-hud__ticks { animation-duration: 14s; }
+
+/* 04 / HUD: ring fill breath */
+.lf-grid .lf-hud__value { animation: lf-live-arc 3.6s ease-in-out infinite; }
+@keyframes lf-live-arc {
+  0%, 100% { stroke-dashoffset: 84; }
+  50%      { stroke-dashoffset: 118; }
+}
+
+/* 05 / meters: staggered level drift */
+.lf-grid .lf-meter__fill { transform-origin: left center; animation: lf-live-meter 2.8s ease-in-out infinite; }
+.lf-grid .lf-panel__body > div:nth-child(2) .lf-meter__fill { animation-delay: -0.9s; }
+.lf-grid .lf-panel__body > div:nth-child(3) .lf-meter__fill { animation-delay: -1.8s; }
+@keyframes lf-live-meter {
+  0%, 100% { transform: scaleX(1); }
+  50%      { transform: scaleX(0.86); }
+}
+
+/* 06 / alert status light joins the pulse */
+.lf-grid .lf-dot--alert { animation: lf-pulse 2.4s ease-in-out infinite; }
+
+/* 08 / crystals: float + glow breath */
+.lf-grid .lf-crystal { animation: lf-live-crystal 3.8s ease-in-out infinite; }
+.lf-grid .lf-crystal:nth-of-type(2) { animation-delay: -1.2s; }
+.lf-grid .lf-crystal:nth-of-type(3) { animation-delay: -2.4s; }
+@keyframes lf-live-crystal {
+  0%, 100% { transform: translateY(0); filter: drop-shadow(0 0 calc(14px * var(--lf-glow)) rgba(var(--lf-primary-rgb), 0.55)); }
+  50%      { transform: translateY(-5px); filter: drop-shadow(0 0 calc(24px * var(--lf-glow)) rgba(var(--lf-primary-rgb), 0.9)); }
+}
+
+/* 09 / chart bars: staggered rise */
+.lf-grid .lf-chart__bar { transform-origin: bottom center; animation: lf-live-bar 3.2s ease-in-out infinite; }
+.lf-grid .lf-chart__bar:nth-child(2) { animation-delay: -0.45s; }
+.lf-grid .lf-chart__bar:nth-child(3) { animation-delay: -0.9s; }
+.lf-grid .lf-chart__bar:nth-child(4) { animation-delay: -1.35s; }
+.lf-grid .lf-chart__bar:nth-child(5) { animation-delay: -1.8s; }
+.lf-grid .lf-chart__bar:nth-child(6) { animation-delay: -2.25s; }
+.lf-grid .lf-chart__bar:nth-child(7) { animation-delay: -2.7s; }
+@keyframes lf-live-bar {
+  0%, 100% { transform: scaleY(1); }
+  50%      { transform: scaleY(0.76); }
+}
+
+/* 10 / KPI readouts: glow breath */
+.lf-grid .lf-kpi__value { animation: lf-live-kpi 4.2s ease-in-out infinite; }
+@keyframes lf-live-kpi {
+  0%, 100% { text-shadow: 0 0 calc(18px * var(--lf-glow)) rgba(var(--lf-primary-rgb), 0.45); }
+  50%      { text-shadow: 0 0 calc(30px * var(--lf-glow)) rgba(var(--lf-primary-rgb), 0.9); }
+}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Lumen Frame / browser smoke</title>
+<!-- 故意只引用聚合入口，用来验证 @import 在 file:// 下确实生效 -->
+<link rel="stylesheet" href="../src/tokens.css">
+<link rel="stylesheet" href="../src/components.css">
+<script src="../src/elements.js"></script>
+</head>
+<body class="lf-app">
+<div class="lf-wrap">
+  <div id="probe" class="lf-panel lf-frame">
+    <span id="eyebrow" class="lf-eyebrow">probe</span>
+    <div id="scan" class="lf-scan"></div>
+  </div>
+  <lf-meter id="meter" label="SIGNAL" value="82"></lf-meter>
+  <pre id="lf-smoke-result">SMOKE: 0 passed, 0 failed (script did not run)</pre>
+</div>
+<script>
+(function () {
+  "use strict";
+  var out = [], pass = 0, fail = 0;
+
+  function check(name, ok, detail) {
+    if (ok) { pass++; } else { fail++; }
+    out.push((ok ? "PASS " : "FAIL ") + name + (detail ? " | " + detail : ""));
+  }
+
+  var panel = document.getElementById("probe");
+  var panelStyle = getComputedStyle(panel);
+  check("components.css @import loaded", panelStyle.borderRadius === "10px", "radius=" + panelStyle.borderRadius);
+  check("tokens.css surface token applied", panelStyle.backgroundColor.indexOf("12, 28, 46") !== -1, "bg=" + panelStyle.backgroundColor);
+
+  var eyebrow = document.getElementById("eyebrow");
+  var primary = getComputedStyle(eyebrow).color;
+  check("primary token applied in light DOM", primary === "rgb(42, 247, 255)", "color=" + primary);
+
+  var meter = document.getElementById("meter");
+  var fill = meter.shadowRoot && meter.shadowRoot.querySelector(".fill");
+  check("custom element upgraded with shadow root", Boolean(meter.shadowRoot));
+  check("attribute drives geometry", Boolean(fill) && fill.style.width === "82%", "width=" + (fill && fill.style.width));
+  var fillBg = fill ? getComputedStyle(fill).backgroundImage : "";
+  check("shadow DOM inherits primary token", fillBg.indexOf("rgb(42, 247, 255)") !== -1, fillBg.slice(0, 90));
+
+  document.documentElement.style.setProperty("--lf-primary", "#f5a524");
+  var switched = getComputedStyle(eyebrow).color;
+  var fillSwitched = fill ? getComputedStyle(fill).backgroundImage : "";
+  check("token switch propagates in light DOM", switched === "rgb(245, 165, 36)", "color=" + switched);
+  check("token switch propagates into shadow DOM", fillSwitched.indexOf("rgb(245, 165, 36)") !== -1, fillSwitched.slice(0, 90));
+  document.documentElement.style.removeProperty("--lf-primary");
+
+  document.documentElement.classList.add("lf-motion-off");
+  var scanStyle = getComputedStyle(document.getElementById("scan"), "::after");
+  check("motion-off kills CSS animation", scanStyle.animationName === "none", "animation=" + scanStyle.animationName);
+
+  window.setTimeout(function () {
+    check("shadow DOM motion flag synced", meter.getAttribute("data-lf-motion") === "off",
+          "flag=" + meter.getAttribute("data-lf-motion"));
+    out.push("SMOKE: " + pass + " passed, " + fail + " failed");
+    document.getElementById("lf-smoke-result").textContent = out.join("\n");
+  }, 0);
+})();
+</script>
+</body>
+</html>

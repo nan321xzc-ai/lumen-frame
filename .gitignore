@@ -1,0 +1,13 @@
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# Rights-unresolved administrative GeoJSON: local study only, never published.
+# See README / NOTICE and the local RIGHTS-UNRESOLVED.md inside this directory.
+vendor/three-scope-map/geography/restricted/
+
+# Local build artifacts
+*.zip
+*.local.png

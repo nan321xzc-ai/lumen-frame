@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumen Frame · 全域实时态势（真实地图）</title>
+<link rel="stylesheet" href="src/tokens.css">
+<link rel="stylesheet" href="src/base.css">
+<link rel="stylesheet" href="src/surfaces.css">
+<link rel="stylesheet" href="src/indicators.css">
+<link rel="stylesheet" href="src/data.css">
+<link rel="stylesheet" href="src/motion.css">
+<link rel="stylesheet" href="src/cosmos.css">
+<!--
+  默认场景：腾讯地图 GL JS 官方 CDN + WorkBuddy 本地代理模式。
+  1. _TMapSecurityConfig 必须在 SDK <script> 之前设置。
+  2. SDK URL 不带 key 参数，本页不内嵌任何有效 API key。
+  3. __WB_HTTP_PORT__ / __WB_TMAP_SECRET__ 是运行时占位符，原样保留，
+     由 WorkBuddy 运行时替换，不要写成具体值。
+  4. 坐标系 GCJ-02；地图容器必须有固定高度；不传自定义地图样式 ID。
+  5. 底图国界、行政区与地名表达全部由官方底图负责，本页不自行绘制边界。
+-->
+<script type="text/javascript">
+    window._TMapSecurityConfig = {
+        serviceHost: 'http://127.0.0.1:__WB_HTTP_PORT__/_TMapService/_wbt/__WB_TMAP_SECRET__',
+    };
+</script>
+<script src="https://map.qq.com/api/gljs?v=1.exp"></script>
+</head>
+<body class="lf-app lf-cosmos-page">
+
+<div id="lf-geo-map" role="img" aria-label="腾讯地图官方底图"></div>
+<div class="lf-geo-tint" aria-hidden="true"></div>
+<div class="lf-geo-chroma" aria-hidden="true"></div>
+<canvas id="lf-cosmos" aria-hidden="true"></canvas>
+<div class="lf-cosmos-vignette" aria-hidden="true"></div>
+
+<p id="lf-geo-status" class="lf-geo-status" role="status" hidden>
+  官方底图瓦片未加载：请在 WorkBuddy 预览面板打开本页（运行时会注入代理），或到腾讯位置服务开放平台
+  自行申请 key 后按非默认场景接入。当前仅显示真实经纬度链路与非地理装饰层，不是地图。
+</p>
+
+<div class="lf-cosmos-ui lf-wrap">
+
+  <header class="lf-cosmos-head">
+    <p class="lf-eyebrow">LUMEN FRAME // REAL-MAP OPERATIONS GRID // 0.5.0</p>
+    <h1 class="lf-cosmos-title">全域实时态势</h1>
+    <p class="lf-cosmos-sub">TENCENT MAPS GL JS · OFFICIAL BASE MAP · GCJ-02 · ZERO CLIENT KEY</p>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px">
+      <span class="lf-tag">腾讯地图真实底图</span>
+      <span class="lf-tag">可拖拽 / 3D 俯仰</span>
+      <span class="lf-tag">token driven</span>
+      <a class="lf-tag" href="index.html" style="text-decoration:none">组件画廊 →</a>
+      <a class="lf-tag" href="webcomponents.html" style="text-decoration:none">Web Components →</a>
+      <a class="lf-tag" href="react/demo.html" style="text-decoration:none">React →</a>
+    </div>
+  </header>
+
+  <div class="lf-cosmos-stage">
+
+    <div class="lf-cosmos-col">
+      <section class="lf-panel lf-frame">
+        <div class="lf-panel__head"><h2 class="lf-title">轨道节点</h2><span class="lf-label">01 / ORBIT</span></div>
+        <div class="lf-panel__body">
+          <svg class="lf-hud" viewBox="0 0 120 120" role="img" aria-label="轨道节点 71">
+            <circle class="lf-hud__ticks" cx="60" cy="60" r="55" fill="none" stroke-width="2" stroke-dasharray="1 8"></circle>
+            <circle class="lf-hud__track" cx="60" cy="60" r="46"></circle>
+            <circle class="lf-hud__value" cx="60" cy="60" r="46"></circle>
+            <text x="60" y="66" text-anchor="middle" style="fill:var(--lf-text);font:500 20px var(--lf-mono)">71</text>
+          </svg>
+          <div class="lf-kpi"><span class="lf-label">ACTIVE NODES</span><span class="lf-kpi__value">2,048</span><span class="lf-kpi__delta">+ 12.4%</span></div>
+        </div>
+      </section>
+
+      <section class="lf-panel lf-frame">
+        <div class="lf-panel__head"><h2 class="lf-title">链路状态</h2><span class="lf-label">02 / LINK</span></div>
+        <div class="lf-panel__body" style="flex-direction:column;align-items:stretch;gap:12px">
+          <div><span class="lf-tag"><span class="lf-dot lf-dot--pulse"></span>UPLINK</span> <span class="lf-tag"><span class="lf-dot"></span>NOMINAL</span></div>
+          <div class="lf-scan"></div>
+          <span class="lf-hint">16 条大圆航线，由官方折线图层按真实经纬度绘制</span>
+        </div>
+      </section>
+
+      <section class="lf-panel lf-frame">
+        <div class="lf-panel__head"><h2 class="lf-title">信号强度</h2><span class="lf-label">03 / SIGNAL</span></div>
+        <div class="lf-panel__body" style="flex-direction:column;align-items:stretch;gap:14px">
+          <div><span class="lf-label">NODE-A · 82</span><div class="lf-meter" style="margin-top:6px"><div class="lf-meter__fill" style="width:82%"></div></div></div>
+          <div><span class="lf-label">NODE-B · 54</span><div class="lf-meter" style="margin-top:6px"><div class="lf-meter__fill" style="width:54%"></div></div></div>
+          <div><span class="lf-label">NODE-C · 67</span><div class="lf-meter" style="margin-top:6px"><div class="lf-meter__fill" style="width:67%"></div></div></div>
+        </div>
+      </section>
+    </div>
+
+    <div aria-hidden="true"></div>
+
+    <div class="lf-cosmos-col">
+      <section class="lf-panel lf-frame">
+        <div class="lf-panel__head"><h2 class="lf-title">全网吞吐</h2><span class="lf-label">04 / FLOW</span></div>
+        <div class="lf-panel__body" style="flex-direction:column;align-items:stretch;gap:10px">
+          <div class="lf-chart" style="height:70px">
+            <div class="lf-chart__bar" style="height:34%"></div><div class="lf-chart__bar" style="height:58%"></div>
+            <div class="lf-chart__bar" style="height:46%"></div><div class="lf-chart__bar" style="height:78%"></div>
+            <div class="lf-chart__bar" style="height:64%"></div><div class="lf-chart__bar" style="height:92%"></div>
+            <div class="lf-chart__bar" style="height:70%"></div>
+          </div>
+          <div class="lf-kpi"><span class="lf-label">THROUGHPUT</span><span class="lf-kpi__value">18.4M</span><span class="lf-kpi__delta">+ 8.7%</span></div>
+        </div>
+      </section>
+
+      <section class="lf-panel lf-frame">
+        <div class="lf-panel__head"><h2 class="lf-title">节点负载</h2><span class="lf-label">05 / LOAD</span></div>
+        <div class="lf-panel__body" style="align-items:stretch"><div class="lf-dotgrid" style="height:78px"></div></div>
+      </section>
+
+      <section class="lf-panel lf-frame">
+        <div class="lf-panel__head"><h2 class="lf-title">告警与标记</h2><span class="lf-label">06 / ALERT</span></div>
+        <div class="lf-panel__body" style="gap:14px">
+          <div class="lf-crystal lf-crystal--sm"></div>
+          <div><span class="lf-tag"><span class="lf-dot lf-dot--alert"></span>ALERT</span> <span class="lf-tag">v0.5.0</span></div>
+          <button class="lf-btn" aria-pressed="true">确认</button>
+        </div>
+      </section>
+    </div>
+
+  </div>
+
+  <footer class="lf-cosmos-bar">
+    <section class="lf-panel lf-frame lf-console" aria-label="参数控制台">
+      <span class="lf-label">PRIMARY</span>
+      <div class="lf-swatches">
+        <button class="lf-swatch" style="--swatch:#2af7ff" data-lf-preset="cyan" aria-pressed="true" aria-label="青蓝" title="青蓝"></button>
+        <button class="lf-swatch" style="--swatch:#7dd3fc" data-lf-preset="glacier" aria-pressed="false" aria-label="冰川" title="冰川"></button>
+        <button class="lf-swatch" style="--swatch:#8b7cff" data-lf-preset="violet" aria-pressed="false" aria-label="紫晶" title="紫晶"></button>
+        <button class="lf-swatch" style="--swatch:#f5a524" data-lf-preset="amber" aria-pressed="false" aria-label="琥珀" title="琥珀"></button>
+        <button class="lf-swatch" style="--swatch:#34d8b0" data-lf-preset="jade" aria-pressed="false" aria-label="青玉" title="青玉"></button>
+      </div>
+      <div class="lf-control">
+        <label for="lf-glow">GLOW</label>
+        <input id="lf-glow" type="range" min="0" max="1.5" step="0.05" value="0.75">
+        <output id="lf-out-glow">0.75</output>
+      </div>
+      <div class="lf-control">
+        <span>DENSITY</span>
+        <button class="lf-btn" data-lf-density="0.8" aria-pressed="false">紧凑</button>
+        <button class="lf-btn" data-lf-density="1" aria-pressed="true">标准</button>
+        <button class="lf-btn" data-lf-density="1.25" aria-pressed="false">宽松</button>
+      </div>
+      <button id="lf-motion" class="lf-btn" aria-pressed="true">动效 开</button>
+    </section>
+
+    <section class="lf-panel lf-frame">
+      <div class="lf-panel__head"><span class="lf-label">LIVE TOKENS</span><span class="lf-label">python scripts/check_visual_system.py --strict</span></div>
+      <div class="lf-cosmos-metrics">
+        <div class="lf-kpi"><span class="lf-label">--lf-primary</span><span class="lf-kpi__value" style="font-size:18px" id="lf-out-primary">#2af7ff</span></div>
+        <div class="lf-kpi"><span class="lf-label">--lf-density</span><span class="lf-kpi__value" style="font-size:18px" id="lf-out-density">1.00</span></div>
+        <div class="lf-kpi"><span class="lf-label">--lf-motion</span><span class="lf-kpi__value" style="font-size:18px" id="lf-out-motion">on</span></div>
+        <div class="lf-kpi"><span class="lf-label">BASEMAP</span><span class="lf-kpi__value" style="font-size:18px">TMAP GL JS</span></div>
+      </div>
+    </section>
+  </footer>
+
+  <p class="lf-cosmos-note lf-hint">
+    底图由腾讯地图 GL JS 官方提供，国界、行政区与地名表达一律以官方底图为准，本页不自行绘制任何边界。
+    节点与链路为示意数据，不用于定位、导航或行政归属认定。SDK 走默认代理模式，前端不含有效 key；
+    以海外区域为主的业务属于非默认场景，需自行申请 key。最小模板见
+    <a href="docs/map-compliant.html">合规地图模板</a>。
+  </p>
+
+</div>
+
+<script src="src/cosmos.js"></script>
+<script src="src/aurora.js"></script>
+</body>
+</html>

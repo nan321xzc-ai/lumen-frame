@@ -1,0 +1,69 @@
+{
+  "assets": {
+    "geography/earth-geography-cache.json": {
+      "bytes": 973,
+      "sha256": "8dc138015609440325c63c541c80597ca0cd5b503f03cb831fdc8ba3ba56aa86"
+    },
+    "geography/hologram-mask.rgba.gz": {
+      "bytes": 433336,
+      "sha256": "2cdb1bc49eb55169eb3314a277bcace23054f9f94a97f4966840157f5e71dbb9"
+    },
+    "geography/world-outlines.f32.gz": {
+      "bytes": 1483055,
+      "sha256": "b110a255df0fa2104522ff801cb96d6ef088d79a710bb66eb1693eacbde7fa51"
+    },
+    "geography/world.earth-render.json": {
+      "bytes": 3694538,
+      "sha256": "63e4751763942aa14d693ff1d50863372d570bde19802d2ec6e2d041d08d34aa"
+    },
+    "licenses/NOTICE.txt": {
+      "bytes": 3639,
+      "sha256": "ab2197dfad426d50e1993fccb40e5c6ffeaa45578b0b4832677c19b91b933783"
+    },
+    "licenses/Summer-Platform-Restriction-1.1.txt": {
+      "bytes": 14405,
+      "sha256": "eefd6f4f2a61f8c1df8aa34c2582781e10a6340feea91777d585e95b9013ba59"
+    },
+    "licenses/THIRD_PARTY_NOTICES.md": {
+      "bytes": 7555,
+      "sha256": "c398af97785223c14e16eb8c5ecd5dcda83e2ae04eb76db6755217dd6875264f"
+    },
+    "licenses/asset-sources.json": {
+      "bytes": 15880,
+      "sha256": "e06f820b70b37f637cbd9682d5fbcfccc268609dd45246b25489f4c992ccddbc"
+    },
+    "licenses/third-party/three-MIT.txt": {
+      "bytes": 1081,
+      "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601"
+    },
+    "textures/earth-china-glass-edges.png": {
+      "bytes": 384916,
+      "sha256": "d98ad661e8384f6c83ba1e07c1961fdfb92adcbdc5a1b1f919896b3c604e4ca3"
+    },
+    "textures/earth-china-inner-glow.png": {
+      "bytes": 139885,
+      "sha256": "acd5acdd05c9d35eb9bf94202d4c96bd16f1561137aa228db49d55d25404c121"
+    },
+    "textures/earth-clouds.jpg": {
+      "bytes": 944111,
+      "sha256": "1cc4c5087aa368bea57c436af7287f0aad49802fd5b368904e26b6ad8f10bef3"
+    },
+    "textures/earth-day.jpg": {
+      "bytes": 512606,
+      "sha256": "2faa400d1eade3bc44caf6750d1b772bd9bbb6d87362c02bc7c3304e78fa0a9d"
+    },
+    "textures/earth-lights.png": {
+      "bytes": 734910,
+      "sha256": "3cc6972d1d5b6310f33ea6ef4cc14a38f1dd141a91d26888206889327d983d7b"
+    },
+    "textures/earth-normal.jpg": {
+      "bytes": 336774,
+      "sha256": "3fc43e9639c34e8223c4a871e3bdf5b2d52ee79f7e89ce3f28cba45d4cac031a"
+    },
+    "textures/earth-specular.jpg": {
+      "bytes": 223421,
+      "sha256": "2df48906732d7a458b2d0a7cdec51a829262307c6bdee4cfdf079a4dd7c71c69"
+    }
+  },
+  "schema": "lumen-frame/vendor-manifest@1"
+}

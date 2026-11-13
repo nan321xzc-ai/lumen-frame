@@ -1,0 +1,30 @@
+/* SPDX-License-Identifier: MIT */
+/* Lumen Frame / module: indicators. Requires tokens.css.
+   Scans, sweeps, HUD ring, meters, status lights, crystal marks. */
+
+.lf-scan { position: relative; width: 100%; height: 2px; border-radius: 2px; background: rgba(var(--lf-primary-rgb), 0.12); overflow: hidden; }
+.lf-scan::after { content: ""; position: absolute; top: 0; left: -32%; width: 32%; height: 100%; background: linear-gradient(90deg, transparent, var(--lf-primary), transparent); animation: lf-sweep var(--lf-dur-slow) linear infinite; }
+@keyframes lf-sweep { to { left: 100%; } }
+
+.lf-dotgrid { position: relative; width: 100%; height: 92px; border: 1px solid var(--lf-border); border-radius: var(--lf-radius); overflow: hidden; background-image: radial-gradient(circle, rgba(var(--lf-primary-rgb), 0.36) 1px, transparent 1.3px); background-size: 14px 14px; }
+.lf-dotgrid::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 0%, rgba(var(--lf-primary-rgb), 0.12) 42%, rgba(var(--lf-primary-rgb), 0.52) 50%, rgba(var(--lf-primary-rgb), 0.12) 58%, transparent 100%); animation: lf-pan 3.4s linear infinite; }
+@keyframes lf-pan { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+
+.lf-hud { width: 116px; height: 116px; }
+.lf-hud__track { fill: none; stroke: rgba(var(--lf-primary-rgb), 0.14); stroke-width: 6; }
+.lf-hud__value { fill: none; stroke: var(--lf-primary); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 289; stroke-dashoffset: 84; transform: rotate(-90deg); transform-origin: 60px 60px; filter: drop-shadow(0 0 calc(6px * var(--lf-glow)) var(--lf-primary)); }
+.lf-hud__ticks { stroke: var(--lf-border-strong); transform-origin: 60px 60px; animation: lf-spin 28s linear infinite; }
+@keyframes lf-spin { to { transform: rotate(360deg); } }
+
+.lf-meter { width: 100%; height: 8px; border-radius: 8px; background: rgba(var(--lf-primary-rgb), 0.1); overflow: hidden; }
+.lf-meter__fill { height: 100%; border-radius: 8px; background: linear-gradient(90deg, var(--lf-primary), var(--lf-accent-violet)); box-shadow: 0 0 calc(12px * var(--lf-glow)) rgba(var(--lf-primary-rgb), 0.55); }
+
+.lf-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--lf-success); box-shadow: 0 0 calc(10px * var(--lf-glow)) var(--lf-success); }
+.lf-dot--pulse { animation: lf-pulse 1.8s ease-in-out infinite; }
+.lf-dot--alert { background: var(--lf-danger); box-shadow: 0 0 calc(10px * var(--lf-glow)) var(--lf-danger); }
+@keyframes lf-pulse { 50% { opacity: 0.3; transform: scale(0.76); } }
+
+.lf-crystal { position: relative; width: 54px; height: 54px; filter: drop-shadow(0 0 calc(14px * var(--lf-glow)) rgba(var(--lf-primary-rgb), 0.55)); }
+.lf-crystal::before { content: ""; position: absolute; inset: 0; clip-path: polygon(50% 0, 100% 32%, 50% 100%, 0 32%); background: linear-gradient(135deg, rgba(255, 255, 255, 0.88), rgba(var(--lf-primary-rgb), 0.58) 38%, rgba(var(--lf-primary-rgb), 0.1) 74%); }
+.lf-crystal::after { content: ""; position: absolute; inset: 0; clip-path: polygon(50% 0, 100% 32%, 50% 42%, 0 32%); background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(var(--lf-primary-rgb), 0.38)); }
+.lf-crystal--sm { width: 34px; height: 34px; }
