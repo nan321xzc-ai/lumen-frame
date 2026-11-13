@@ -2,6 +2,16 @@
 
 参数化科技感视觉组件系统（v0.5.0）。改一个 CSS 变量，全站发光、材质、图表与交互状态跟着变；零依赖、可按需引入、可机器校验。
 
+[![verify](https://github.com/nan321xzc-ai/lumen-frame/actions/workflows/verify.yml/badge.svg)](https://github.com/nan321xzc-ai/lumen-frame/actions/workflows/verify.yml) [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+**仓库**：https://github.com/nan321xzc-ai/lumen-frame
+
+```bash
+git clone https://github.com/nan321xzc-ai/lumen-frame.git
+cd lumen-frame
+# 双击 index.html / globe.html，或 python -m http.server 8000
+```
+
 三个输出面共用同一套设计 token：
 
 | 版本 | 入口 | 适用 |

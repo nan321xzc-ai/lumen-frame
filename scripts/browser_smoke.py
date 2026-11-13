@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import html
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -29,6 +30,11 @@ CHROME_CANDIDATES = (
     Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"),
     Path(r"C:\Program Files\Microsoft\Edge\Application\msedge.exe"),
 )
+# GitHub Actions runners (and Linux/macOS) expose Chrome on PATH instead.
+UNIX_CHROME_NAMES = (
+    "google-chrome", "google-chrome-stable", "chromium", "chromium-browser",
+    "microsoft-edge", "microsoft-edge-stable",
+)
 
 
 def find_chrome(explicit: str | None) -> Path | None:
@@ -38,6 +44,10 @@ def find_chrome(explicit: str | None) -> Path | None:
     for path in CHROME_CANDIDATES:
         if path.is_file():
             return path
+    for name in UNIX_CHROME_NAMES:
+        found = shutil.which(name)
+        if found:
+            return Path(found)
     return None
 
 

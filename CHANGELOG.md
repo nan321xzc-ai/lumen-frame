@@ -22,6 +22,9 @@
 
 ### 0.5.0 发布准备（同日，开源到 GitHub）
 
+- 仓库已上线：**https://github.com/nan321xzc-ai/lumen-frame**（Public / main / tag `v0.5.0`，87 个文件）。README 顶部加 CI 与 license badge、仓库地址与 clone 指引。
+- **CI 跨平台修复**：`scripts/browser_smoke.py` 的 `find_chrome()` 原先只列 Windows 绝对路径，GitHub Actions 的 Ubuntu runner 会找不到 Chrome；新增 `shutil.which()` 兜底查 `google-chrome` / `chromium` / `microsoft-edge` 等 PATH 名，`check_live_motion.py` 复用同一函数，Windows 行为不变。
+
 - **公开发布合规清理**：权利未确立的行政 GeoJSON 不再随仓库分发。本机学习副本保留在 `vendor/three-scope-map/geography/restricted/`（5 个文件、13,519,488 字节），由 `.gitignore` 排除；校验器改为「本地隔离态 / 发布态」双通过，并新增一项检查锁定 `.gitignore` 规则，防止误提交。`asset-manifest.json` 的 16 项哈希不含该目录，`build_geo_cache.py --check` 不受影响。
 - `CITATION.cff` 作者从占位名改为本机 git 身份 `Dali`；README / NOTICE / DESIGN / PRODUCT / CONTRIBUTING / vendor README 同步为「公开仓库不含 restricted 目录」。
 - 新增 `.github/workflows/verify.yml`：push / PR 自动跑静态契约、素材哈希锁、运行时动效探针、浏览器冒烟与 React SSR；像素回归因基线绑定单机字体与 Chrome，故意不在 CI 跑。
