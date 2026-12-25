@@ -1,5 +1,9 @@
 # Lumen Frame
 
+**在线演示 Live demo**：[组件画廊 Gallery](https://nan321xzc-ai.github.io/lumen-frame/) · [全屏地球 Globe](https://nan321xzc-ai.github.io/lumen-frame/globe.html) · [Web Components](https://nan321xzc-ai.github.io/lumen-frame/webcomponents.html)
+
+> A parameterized, machine-verifiable sci-fi UI component system with zero runtime dependencies. Change one CSS variable and glow, materials, charts and interaction states follow. CSS classes, Web Components and React outputs share one design-token set, including a real satellite globe stage.
+
 参数化科技感视觉组件系统（v0.5.0）。改一个 CSS 变量，全站发光、材质、图表与交互状态跟着变；零依赖、可按需引入、可机器校验。
 
 [![verify](https://github.com/nan321xzc-ai/lumen-frame/actions/workflows/verify.yml/badge.svg)](https://github.com/nan321xzc-ai/lumen-frame/actions/workflows/verify.yml) [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
